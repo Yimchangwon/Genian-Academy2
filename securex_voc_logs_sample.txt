@@ -1,0 +1,133 @@
+# SecureX VOC & Error Log Sample
+# 용도: 모듈2 기술 VOC 및 에러 로그 분석 대시보드 실습용
+# 주의: 모든 데이터는 교육용 가상 데이터입니다. 실제 고객명, IP, 계정, 로그 원문은 포함되어 있지 않습니다.
+
+============================================================
+[로그 샘플 A: NAC 인증 실패 트래픽]
+============================================================
+
+[2026-05-26 14:22:01] [INFO] [SecureX-Gateway] Connection established from IP: [MASKED_INTERNAL_IP_01]
+[2026-05-26 14:22:03] [WARN] [SecureX-Auth] Attempting agent-based authentication for User: user_sample_03
+[2026-05-26 14:22:05] [ERROR] [SecureX-Auth] DB_CONNECTION_REFUSED - Failed to query employee roster database.
+[2026-05-26 14:22:05] [ERROR] [SecureX-Core] AUTH_FAIL - Policy block applied. Redirecting target to Captive Portal.
+[2026-05-26 14:22:08] [INFO] [SecureX-Gateway] Packet dropped for unauthorized device.
+
+VOC:
+금일 오후부터 일부 개발팀 사용자가 사내망 인증에 실패하고 있습니다. CWP 화면이 반복 표시되며 네트워크 접속이 되지 않는다고 합니다.
+
+------------------------------------------------------------
+
+[로그 샘플 B: Agent Offline]
+------------------------------------------------------------
+
+[2026-05-26 15:04:12] [INFO] [SecureX-Agent] Agent heartbeat check started for Node: node-sample-014
+[2026-05-26 15:04:15] [WARN] [SecureX-Agent] KeepAlive delayed. Last successful heartbeat: 11 minutes ago.
+[2026-05-26 15:04:20] [ERROR] [SecureX-Agent] AGENT_OFFLINE - Agent status changed to offline in management console.
+[2026-05-26 15:04:24] [WARN] [SecureX-Policy] Policy delivery pending. Agent communication unavailable.
+
+VOC:
+관리 콘솔에서 특정 지점 PC들의 Agent 상태가 회색으로 표시됩니다. 정책도 정상적으로 반영되지 않는 것 같습니다.
+
+------------------------------------------------------------
+
+[로그 샘플 C: 정책 미적용]
+------------------------------------------------------------
+
+[2026-05-26 15:31:02] [INFO] [SecureX-Policy] Policy update requested by admin_sample_01
+[2026-05-26 15:31:07] [WARN] [SecureX-Policy] Group mapping mismatch detected for department group: sample_sales
+[2026-05-26 15:31:09] [ERROR] [SecureX-Policy] POLICY_DELAY - Updated control policy not applied to 12 endpoints.
+[2026-05-26 15:31:12] [INFO] [SecureX-Core] Previous policy remains active for affected nodes.
+
+VOC:
+보안 정책을 변경했는데 특정 부서 사용자에게만 반영되지 않습니다. 다른 부서는 정상적으로 적용된 것으로 보입니다.
+
+------------------------------------------------------------
+
+[로그 샘플 D: CWP 표시 실패]
+------------------------------------------------------------
+
+[2026-05-26 16:02:11] [INFO] [SecureX-CWP] Captive Portal redirect requested.
+[2026-05-26 16:02:13] [WARN] [SecureX-DNS] DNS response unavailable for blocked node.
+[2026-05-26 16:02:15] [ERROR] [SecureX-CWP] CWP_REDIRECT_FAIL - Block page could not be displayed.
+[2026-05-26 16:02:16] [WARN] [SecureX-Browser] HTTPS/HSTS behavior may prevent redirect page rendering.
+
+VOC:
+차단된 단말에서 안내 페이지가 표시되지 않고 브라우저 오류만 보입니다. HTTPS 사이트 접속 시 주로 발생합니다.
+
+------------------------------------------------------------
+
+[로그 샘플 E: SSL 인증서 오류]
+------------------------------------------------------------
+
+[2026-05-26 16:25:34] [INFO] [SecureX-Console] Admin console access requested.
+[2026-05-26 16:25:36] [WARN] [SecureX-Console] Browser certificate warning reported by administrator.
+[2026-05-26 16:25:37] [ERROR] [SecureX-Console] SSL_CERT_WARNING - Certificate validation failed or certificate expired.
+[2026-05-26 16:25:40] [INFO] [SecureX-Console] Admin session not established.
+
+VOC:
+관리 콘솔 접속 시 인증서가 신뢰되지 않는다는 경고가 표시됩니다. Chrome과 Edge에서 모두 동일하게 보입니다.
+
+------------------------------------------------------------
+
+[로그 샘플 F: EDR 위협 탐지]
+------------------------------------------------------------
+
+[2026-05-26 17:10:02] [INFO] [SecureX-EDR] File execution monitored: sample_tool.exe
+[2026-05-26 17:10:04] [WARN] [SecureX-EDR] ML engine detected suspicious behavior pattern.
+[2026-05-26 17:10:05] [ERROR] [SecureX-EDR] EDR_THREAT_DETECTED - Possible malware behavior detected by ML rule.
+[2026-05-26 17:10:07] [INFO] [SecureX-EDR] Agent alert displayed to endpoint user.
+
+VOC:
+EDR에서 악성코드 탐지 알림이 발생했습니다. 탐지 파일이 실제 악성인지 오탐인지 확인이 필요합니다.
+
+------------------------------------------------------------
+
+[로그 샘플 G: 프로세스 강제종료]
+------------------------------------------------------------
+
+[2026-05-26 17:42:18] [INFO] [SecureX-EDR] Monitoring process: sample_business_app.exe
+[2026-05-26 17:42:20] [WARN] [SecureX-EDR] YARA pattern matched suspicious file behavior.
+[2026-05-26 17:42:21] [ERROR] [SecureX-EDR] PROCESS_TERMINATED - Threat response policy terminated process.
+[2026-05-26 17:42:22] [INFO] [SecureX-EDR] Response action completed.
+
+VOC:
+업무 프로그램 실행 직후 프로그램이 종료됩니다. 사용자는 EDR 알림이 잠깐 표시되었다고 합니다.
+
+------------------------------------------------------------
+
+[로그 샘플 H: BSoD 보고]
+------------------------------------------------------------
+
+[2026-05-27 09:12:44] [WARN] [SecureX-EDR] Endpoint reboot event detected after agent update.
+[2026-05-27 09:13:02] [ERROR] [SecureX-Endpoint] BSOD_REPORTED - Blue screen reported by endpoint user.
+[2026-05-27 09:13:05] [INFO] [SecureX-EDR] Memory dump collection required.
+[2026-05-27 09:13:07] [WARN] [SecureX-EDR] Agent Full Log requested for driver conflict analysis.
+
+VOC:
+EDR Agent 설치 이후 일부 PC에서 블루스크린이 발생했습니다. memory.dmp와 Agent Full 로그가 필요한지 확인 부탁드립니다.
+
+------------------------------------------------------------
+
+[로그 샘플 I: 타임아웃 트래픽]
+------------------------------------------------------------
+
+[2026-05-27 10:04:12] [INFO] [SecureX-EDR] Monitoring active process: build_svc.exe
+[2026-05-27 10:04:15] [WARN] [SecureX-Network] Unusual socket activity detected. Inspecting payload behaviors.
+[2026-05-27 10:04:20] [ERROR] [SecureX-EDR] TIMEOUT - Handshake delayed over 5000ms. Remote internal DB connection severed.
+[2026-05-27 10:04:20] [INFO] [SecureX-EDR] No malicious signature found.
+
+VOC:
+빌드 서버 연동 중 간헐적으로 타임아웃이 발생합니다. 악성 행위는 아닌 것 같지만 네트워크 지연 여부를 확인하고 싶습니다.
+
+------------------------------------------------------------
+
+[로그 샘플 J: 정상 사이트 오탐 차단]
+------------------------------------------------------------
+
+[2026-05-27 10:42:51] [INFO] [SecureX-Web] URL classification requested for business portal.
+[2026-05-27 10:42:53] [WARN] [SecureX-Web] Business portal matched restricted category rule.
+[2026-05-27 10:42:54] [ERROR] [SecureX-Web] WEB_BLOCK - Normal business website blocked by policy.
+[2026-05-27 10:42:56] [INFO] [SecureX-Policy] Whitelist review required.
+
+VOC:
+정상 업무 사이트가 차단되었습니다. 오탐으로 보이며 화이트리스트 등록이 필요한지 확인하고 싶습니다.
